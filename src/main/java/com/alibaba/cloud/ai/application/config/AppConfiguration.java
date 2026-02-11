@@ -21,18 +21,22 @@ import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.model.tool.ToolCallingManager;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  *
  * 全局统一管理 ChatMemory Bean 和 SimpleLoggerAdvisor
  */
 
 @Configuration
 public class AppConfiguration {
+
+	@Value("${spring.ai.dashscope.api-key}")
+	private String dashScopeApiKey;
 
 	private static final String AI_DASHSCOPE_API_KEY_PREFIX = "AI_DASHSCOPE_API_KEY";
 
@@ -61,8 +65,9 @@ public class AppConfiguration {
 	@Bean
 	public DashScopeApi dashScopeApi() {
 
+		System.out.println("AI_DASHSCOPE_API_KEY: " + dashScopeApiKey);
 		return DashScopeApi.builder()
-				.apiKey(System.getenv(AI_DASHSCOPE_API_KEY_PREFIX))
+				.apiKey(dashScopeApiKey)
 				.build();
 	}
 

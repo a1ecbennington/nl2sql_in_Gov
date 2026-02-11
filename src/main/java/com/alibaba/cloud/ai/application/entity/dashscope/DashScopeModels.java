@@ -21,8 +21,8 @@ import java.io.Serializable;
 import java.util.List;
 
 /**
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 public class DashScopeModels implements Serializable {

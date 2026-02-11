@@ -27,8 +27,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 public final class FilesUtils {

@@ -37,8 +37,8 @@ import java.util.stream.Collectors;
 /**
  * User Prompt Query Expander
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 public class MultiQueryExpander implements QueryExpander {

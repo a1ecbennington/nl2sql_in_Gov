@@ -26,8 +26,8 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 @Configuration

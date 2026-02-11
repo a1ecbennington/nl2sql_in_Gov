@@ -21,8 +21,8 @@ import com.alibaba.cloud.ai.application.enums.WebSearchEnum;
 import reactor.core.publisher.Flux;
 
 /**
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  * AI 联网搜索服务：提供两种实现
  * 1. 基于 DashScope 的 Web Search；
  * 2. 基于 Spring AI Module RAG 实现。

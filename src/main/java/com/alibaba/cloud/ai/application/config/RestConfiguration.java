@@ -34,8 +34,8 @@ import java.time.temporal.ChronoUnit;
  *
  * 设置效果：https://github.com/springaialibaba/spring-ai-alibaba-examples/pull/276
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 @Configuration

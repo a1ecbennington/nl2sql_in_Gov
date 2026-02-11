@@ -19,8 +19,8 @@ package com.alibaba.cloud.ai.application.modulerag;
 /**
  * iqs search properties
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 public record IQSSearchProperties(String apiKey) {
 }

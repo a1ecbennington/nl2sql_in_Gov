@@ -25,8 +25,8 @@ import java.net.URISyntaxException;
 import java.util.*;
 
 /**
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  *
  * Data Cleansing: Filters out useless data and converts it into Spring AI's Document objects
  */

@@ -35,8 +35,8 @@ import java.util.List;
 /**
  * spring-ai 从 0.8.0 版本开始不支持 DocumentRanker.
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 public class WebSearchRetriever implements DocumentRetriever {

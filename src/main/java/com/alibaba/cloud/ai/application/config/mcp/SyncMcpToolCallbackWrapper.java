@@ -25,8 +25,8 @@ import java.lang.reflect.Field;
  * Get MCP Server name, return to frontend show.
  * There's no good way, let's do it like this first~~~~
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 public class SyncMcpToolCallbackWrapper {

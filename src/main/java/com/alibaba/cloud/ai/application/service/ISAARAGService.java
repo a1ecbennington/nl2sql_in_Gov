@@ -19,8 +19,8 @@ package com.alibaba.cloud.ai.application.service;
 import reactor.core.publisher.Flux;
 
 /**
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  *
  * SAA Playground RAG Service interface.
  */

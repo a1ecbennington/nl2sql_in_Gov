@@ -38,8 +38,8 @@ import java.util.function.Consumer;
 /**
  * <a href="https://help.aliyun.com/document_detail/2883041.html">通晓搜索</a>
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 @Component

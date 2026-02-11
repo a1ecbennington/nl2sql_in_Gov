@@ -29,8 +29,8 @@ import java.io.IOException;
 /**
  * 浏览器的语音 API 不好交互，此功能仅作为演示，切勿直接用于生产环境。
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 @RestController

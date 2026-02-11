@@ -37,7 +37,7 @@ import static com.alibaba.cloud.ai.application.mcp.McpServerUtils.getMcpLibsAbsP
 
 /**
  * @author brianxiadong
- * @author yuluo
+ * @author liuhongxing
  *
  * MCP configuration enhancements to handle the path to the jar in the server with more friendly yaml semantic definitions.
  */

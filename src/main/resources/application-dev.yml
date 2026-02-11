@@ -16,6 +16,39 @@
 #
 
 spring:
+  # NL2SQL元数据库配置
+  datasource:
+    url: jdbc:mysql://119.91.116.187:3306/nl2sql_meta?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: navicat
+    password: StrongPwd_123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  # Mapper XML 文件位置（如果需要使用 XML）
+  mapper-locations: classpath:mapper/**/*.xml
+  # 实体类包路径
+  type-aliases-package: com.alibaba.cloud.ai.application.nl2sql.entity
+  configuration:
+    # 开启驼峰命名自动转换：数据库字段 user_name -> Java 属性 userName
+    map-underscore-to-camel-case: true
+    # 打印 SQL 日志（开发环境，生产环境建议关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 逻辑删除字段名
+      logic-delete-field: deleted
+      # 逻辑删除值（删除后的值）
+      logic-delete-value: 1
+      # 逻辑未删除值（未删除的值）
+      logic-not-delete-value: 0
+
   ai:
 
     # 向量数据库配置
@@ -33,7 +66,7 @@ spring:
         access-key-secret: ${ADB_ACCESS_KEY_SECRET}
 
     dashscope:
-      api-key: ${AI_DASHSCOPE_API_KEY}
+      api-key: sk-b019eb906ec84d01b551db21bedcaa5c
     # 使用自定义增强的 mcp server config 替换
     # mcp:
     #   client:

@@ -25,8 +25,8 @@ import org.springframework.context.annotation.Configuration;
  * 1. https://zhuanlan.zhihu.com/p/23929522431
  * 2. https://cloud.tencent.com/developer/article/2509465
  *
- * @author yuluo
- * @author <a href="mailto:yuluo08290126@gmail.com">yuluo</a>
+ * @author liuhongxing
+ * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>
  */
 
 @Configuration
