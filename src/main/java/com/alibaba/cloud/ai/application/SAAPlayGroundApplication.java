@@ -16,6 +16,7 @@
 
 package com.alibaba.cloud.ai.application;
 
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -25,6 +26,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 
 @SpringBootApplication
+@MapperScan("com.alibaba.cloud.ai.application.nl2sql.repository")
 public class SAAPlayGroundApplication {
 
 	public static void main(String[] args) {

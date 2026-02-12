@@ -30,6 +30,8 @@ import FunctionMenu from "./pages/components/FunctionMenu";
 import { useTheme } from "./hooks/useTheme";
 import { ThemeProvider } from "antd-style";
 import TipsModalComponent from "./pages/components/TipsModal";
+import NL2SQLApplicationListPage from "./pages/NL2SQLApplicationListPage";
+import NL2SQLAdminPage from "./pages/NL2SQLAdminPage";
 
 // 定义深色主题和浅色主题的算法
 import darkAlgorithm from "antd/es/theme/themes/dark";
@@ -85,78 +87,98 @@ const Independent: React.FC = () => {
         isVisible={weChatModalVisible}
         setModalVisible={setweChatModalVisible}
       />
-      <Space className={styles.topLinkWrapper}>
-        <Tooltip title={isDark ? "切换到亮色模式" : "切换到暗色模式"}>
-          <Button
-            className="theme-toggle-btn"
-            icon={isDark ? <BulbFilled /> : <BulbOutlined />}
-            onClick={toggleTheme}
-          />
-        </Tooltip>
-        <Tooltip title={"spring-ai-alibaba-examples link"}>
-          <a
-            href="https://github.com/springaialibaba/spring-ai-alibaba-examples"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button icon={<SnippetsOutlined />} />
-          </a>
-        </Tooltip>
-        <Tooltip title={"spring-ai-alibaba link"}>
-          <a
-            href="https://github.com/alibaba/spring-ai-alibaba"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button icon={<GithubOutlined />} />
-          </a>
-        </Tooltip>
-        <Tooltip title={"官方文档"}>
-          <a
-            href="https://java2ai.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button icon={<LinkOutlined />} />
-          </a>
-        </Tooltip>
-      </Space>
+      
+      <Routes>
+        {/* NL2SQL应用管理路由 - 独立全屏布局，不显示侧边栏 */}
+        <Route path="/" element={<Navigate to="/nl2sql-apps" replace />} />
+        <Route
+          path="/nl2sql-apps"
+          element={<NL2SQLApplicationListPage />}
+        />
+        <Route
+          path="/nl2sql-admin/:appId"
+          element={<NL2SQLAdminPage />}
+        />
+        
+        {/* 其他页面路由 - 显示侧边栏和顶部工具栏 */}
+        <Route
+          path="/*"
+          element={
+            <>
+              <Space className={styles.topLinkWrapper}>
+                <Tooltip title={isDark ? "切换到亮色模式" : "切换到暗色模式"}>
+                  <Button
+                    className="theme-toggle-btn"
+                    icon={isDark ? <BulbFilled /> : <BulbOutlined />}
+                    onClick={toggleTheme}
+                  />
+                </Tooltip>
+                <Tooltip title={"spring-ai-alibaba-examples link"}>
+                  <a
+                    href="https://github.com/springaialibaba/spring-ai-alibaba-examples"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button icon={<SnippetsOutlined />} />
+                  </a>
+                </Tooltip>
+                <Tooltip title={"spring-ai-alibaba link"}>
+                  <a
+                    href="https://github.com/alibaba/spring-ai-alibaba"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button icon={<GithubOutlined />} />
+                  </a>
+                </Tooltip>
+                <Tooltip title={"官方文档"}>
+                  <a
+                    href="https://java2ai.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button icon={<LinkOutlined />} />
+                  </a>
+                </Tooltip>
+              </Space>
 
-      <div className={styles.layout}>
-        <FunctionMenu />
-        {/* 菜单页面容器 */}
-        <div className={styles.menuPagesWrapper}>
-          <Routes>
-            <Route path="/" element={<Navigate to="/chat" replace />} />
-            {Object.entries(pageComponents).map(([key, Component]) => (
-              <React.Fragment key={key}>
-                {/* 类页面路由 */}
-                <Route
-                  path={`/${key}`}
-                  element={
-                    <div className={styles.pageWrapper}>
-                      <Component />
-                    </div>
-                  }
-                />
-                {/* 实例页面路由 */}
-                <Route
-                  path={`/${key}/:conversationId`}
-                  element={
-                    <div className={styles.pageWrapper}>
-                      <Component />
-                    </div>
-                  }
-                />
-              </React.Fragment>
-            ))}
-          </Routes>
+              <div className={styles.layout}>
+                <FunctionMenu />
+                <div className={styles.menuPagesWrapper}>
+                  <Routes>
+                    {Object.entries(pageComponents).map(([key, Component]) => (
+                      <React.Fragment key={key}>
+                        {/* 类页面路由 */}
+                        <Route
+                          path={`/${key}`}
+                          element={
+                            <div className={styles.pageWrapper}>
+                              <Component />
+                            </div>
+                          }
+                        />
+                        {/* 实例页面路由 */}
+                        <Route
+                          path={`/${key}/:conversationId`}
+                          element={
+                            <div className={styles.pageWrapper}>
+                              <Component />
+                            </div>
+                          }
+                        />
+                      </React.Fragment>
+                    ))}
+                  </Routes>
 
-          <Layout.Footer className={styles.footer}>
-            © 2024-2025 Spring AI Alibaba Community
-          </Layout.Footer>
-        </div>
-      </div>
+                  <Layout.Footer className={styles.footer}>
+                    © 2024-2025 Spring AI Alibaba Community
+                  </Layout.Footer>
+                </div>
+              </div>
+            </>
+          }
+        />
+      </Routes>
     </>
   );
 };

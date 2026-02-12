@@ -8,6 +8,7 @@ import {
   FormOutlined,
   DingdingOutlined,
   WechatWorkOutlined,
+  DatabaseOutlined,
 } from "@ant-design/icons";
 import {
   Button,
@@ -303,6 +304,12 @@ const FunctionMenu = () => {
         </div>
 
         <Space className={styles.bottomLinkWrapper}>
+          <Tooltip title={"NL2SQL应用管理"}>
+            <Button
+              icon={<DatabaseOutlined />}
+              onClick={() => navigate("/nl2sql-apps")}
+            />
+          </Tooltip>
           <Tooltip title={"问题反馈"}>
             <a
               href="https://github.com/springaialibaba/spring-ai-alibaba-examples/issues"

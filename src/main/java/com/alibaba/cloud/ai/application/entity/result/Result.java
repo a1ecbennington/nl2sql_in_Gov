@@ -16,6 +16,8 @@
 
 package com.alibaba.cloud.ai.application.entity.result;
 
+import com.alibaba.cloud.ai.application.nl2sql.entity.NL2SQLApplication;
+
 /**
  * @author liuhongxing
  * @author <a href="mailto:liuhongxing629@gmail.com">liuhongxing</a>

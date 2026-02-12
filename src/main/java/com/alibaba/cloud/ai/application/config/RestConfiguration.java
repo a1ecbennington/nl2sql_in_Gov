@@ -16,8 +16,6 @@
 
 package com.alibaba.cloud.ai.application.config;
 
-import org.springframework.boot.http.client.ClientHttpRequestFactoryBuilder;
-import org.springframework.boot.web.client.RestClientCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
@@ -68,7 +66,10 @@ public class RestConfiguration {
      * <p>
      * https://projectreactor.io/docs/netty/release/reference/index.html#response-timeout
      * https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html#webflux-client-builder-reactor-timeout
+     * 
+     * 注意：此方法需要 Spring Boot 3.4+ 版本支持，当前使用 3.3.5 版本，暂时注释
      */
+    /*
     @Bean
     public RestClientCustomizer restClientCustomizer() {
         return restClientBuilder -> restClientBuilder
@@ -81,6 +82,7 @@ public class RestConfiguration {
                         ).build()
                 );
     }
+    */
 
     /**
      * 如果设置 WebClient 响应超时时间，其底层仍然使用 netty 的 ReactorClientHttpConnector 时

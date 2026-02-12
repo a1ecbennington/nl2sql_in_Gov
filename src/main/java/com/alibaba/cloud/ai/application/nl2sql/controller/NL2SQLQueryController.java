@@ -40,7 +40,7 @@ public class NL2SQLQueryController {
         if (result.isSuccess()) {
             return Result.success(result);
         } else {
-            return Result.error(result.getMessage());
+            return Result.failed(result.getMessage());
         }
     }
     

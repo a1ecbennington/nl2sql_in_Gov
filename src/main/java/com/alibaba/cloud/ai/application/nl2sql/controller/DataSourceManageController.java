@@ -68,6 +68,6 @@ public class DataSourceManageController {
     public Result<String> testConnection(@RequestBody DataSourceConfig config) {
         log.info("测试数据源连接: {}", config.getDsName());
         boolean success = dataSourceManageService.testConnection(config);
-        return success ? Result.success("连接成功") : Result.error("连接失败");
+        return success ? Result.success("连接成功") : Result.failed("连接失败");
     }
 }

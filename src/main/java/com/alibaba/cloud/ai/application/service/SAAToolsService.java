@@ -60,7 +60,7 @@ public class SAAToolsService {
 			ToolCallingManager toolCallingManager,
 			SimpleLoggerAdvisor simpleLoggerAdvisor,
 			MessageChatMemoryAdvisor messageChatMemoryAdvisor,
-			@Qualifier("openAiChatModel") ChatModel chatModel
+			@Qualifier("dashScopeChatModel") ChatModel chatModel
 	) {
 
 		this.toolsInit = toolsInit;

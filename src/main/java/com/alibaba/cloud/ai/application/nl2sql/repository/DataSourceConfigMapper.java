@@ -4,8 +4,6 @@ import com.alibaba.cloud.ai.application.nl2sql.entity.DataSourceConfig;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
-import java.util.List;
-
 /**
  * 数据源配置表 Mapper
  * 

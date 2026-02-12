@@ -29,28 +29,7 @@ spring:
       idle-timeout: 600000
       max-lifetime: 1800000
 
-# MyBatis-Plus 配置
-mybatis-plus:
-  # Mapper XML 文件位置（如果需要使用 XML）
-  mapper-locations: classpath:mapper/**/*.xml
-  # 实体类包路径
-  type-aliases-package: com.alibaba.cloud.ai.application.nl2sql.entity
-  configuration:
-    # 开启驼峰命名自动转换：数据库字段 user_name -> Java 属性 userName
-    map-underscore-to-camel-case: true
-    # 打印 SQL 日志（开发环境，生产环境建议关闭）
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-  global-config:
-    db-config:
-      # 逻辑删除字段名
-      logic-delete-field: deleted
-      # 逻辑删除值（删除后的值）
-      logic-delete-value: 1
-      # 逻辑未删除值（未删除的值）
-      logic-not-delete-value: 0
-
   ai:
-
     # 向量数据库配置
     vectorstore:
       analytic:
@@ -67,11 +46,6 @@ mybatis-plus:
 
     dashscope:
       api-key: sk-b019eb906ec84d01b551db21bedcaa5c
-    # 使用自定义增强的 mcp server config 替换
-    # mcp:
-    #   client:
-    #     stdio:
-    #       servers-configuration: classpath:/mcp-servers-config.json
 
     mcp:
       client:
@@ -122,25 +96,29 @@ mybatis-plus:
         include-prompt: true
         include-error-logging: true
 
+# MyBatis-Plus 配置
+mybatis-plus:
+  # Mapper XML 文件位置（如果需要使用 XML）
+  mapper-locations: classpath:mapper/**/*.xml
+  # 实体类包路径
+  type-aliases-package: com.alibaba.cloud.ai.application.nl2sql.entity
+  configuration:
+    # 开启驼峰命名自动转换：数据库字段 user_name -> Java 属性 userName
+    map-underscore-to-camel-case: true
+    # 打印 SQL 日志（开发环境，生产环境建议关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 逻辑删除字段名
+      logic-delete-field: deleted
+      # 逻辑删除值（删除后的值）
+      logic-delete-value: 1
+      # 逻辑未删除值（未删除的值）
+      logic-not-delete-value: 0
+
 # enabled debug log out.
 logging:
   level:
     org.springframework.ai: debug
     com.alibaba.dashscope.api: debug
     com.alibaba.cloud.ai.application: debug
-
-# 部署时不配置，使用默认配置
-management:
-  endpoints:
-    web:
-      exposure:
-        # 开放所有外部端点
-        include: "*"
-  endpoint:
-    health:
-      # 应用健康状态检查，携带详细新学年
-      show-details: always
-  tracing:
-    sampling:
-      # trace 采样信息，记录每个请求
-      probability: 1.0

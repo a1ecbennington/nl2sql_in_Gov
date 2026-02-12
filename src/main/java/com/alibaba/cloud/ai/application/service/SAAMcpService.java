@@ -75,7 +75,7 @@ public class SAAMcpService {
 			SimpleLoggerAdvisor simpleLoggerAdvisor,
 			ToolCallingManager toolCallingManager,
 			McpStdioClientProperties mcpStdioClientProperties,
-			@Qualifier("openAiChatModel") ChatModel chatModel
+			@Qualifier("dashScopeChatModel") ChatModel chatModel
 	) throws IOException {
 
 		this.objectMapper = objectMapper;
